@@ -1,0 +1,55 @@
+global:
+  imagePullSecrets:
+    - name: acr-secret
+
+# 关掉 admission webhook
+prometheusOperator:
+  admissionWebhooks:
+    enabled: false
+  image:
+    registry: crpi-d78jk9v69c8g3p1f.cn-hangzhou.personal.cr.aliyuncs.com
+    repository: k3s-sre/prometheus-operator
+    tag: v0.93.1
+
+# Grafana
+grafana:
+  image:
+    registry: crpi-d78jk9v69c8g3p1f.cn-hangzhou.personal.cr.aliyuncs.com
+    repository: k3s-sre/grafana
+    tag: 13.2.0
+  sidecar:
+    image:
+      registry: crpi-d78jk9v69c8g3p1f.cn-hangzhou.personal.cr.aliyuncs.com
+      repository: k3s-sre/k8s-sidecar
+      tag: 2.10.1
+  adminPassword: "admin123456"
+
+# Prometheus
+prometheus:
+  prometheusSpec:
+    image:
+      registry: crpi-d78jk9v69c8g3p1f.cn-hangzhou.personal.cr.aliyuncs.com
+      repository: k3s-sre/prometheus
+      tag: v3.14.0-distroless
+
+# Alertmanager
+alertmanager:
+  alertmanagerSpec:
+    image:
+      registry: crpi-d78jk9v69c8g3p1f.cn-hangzhou.personal.cr.aliyuncs.com
+      repository: k3s-sre/alertmanager
+      tag: v0.34.0
+
+# node-exporter
+prometheus-node-exporter:
+  image:
+    registry: crpi-d78jk9v69c8g3p1f.cn-hangzhou.personal.cr.aliyuncs.com
+    repository: k3s-sre/node-exporter
+    tag: v1.12.1
+
+# kube-state-metrics
+kube-state-metrics:
+  image:
+    registry: crpi-d78jk9v69c8g3p1f.cn-hangzhou.personal.cr.aliyuncs.com
+    repository: k3s-sre/kube-state-metrics
+    tag: v2.19.1

@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gin-vue-admin-config
+  namespace: gvam
+data:
+  config.yaml: |
+    system:
+      env: "public"
+      addr: 8888
+      db-type: "mysql"
+      oss-type: "local"
+      use-multipoint: false
+      iplimit-count: 1
+      iplimit-time: 3600
+    mysql:
+      path: "mysql"
+      port: "3306"
+      config: "charset=utf8mb4&parseTime=True&loc=Local"
+      db-name: "gin-vue-admin"
+      username: "root"
+      password: "YOUR_PASSWORD"
+      max-idle-conns: 10
+      max-open-conns: 100
+      log-mode: "error"
+      log-zap: false
+    redis:
+      addr: "redis:6379"
+      password: ""
+      db: 0
+      default-db: 0
