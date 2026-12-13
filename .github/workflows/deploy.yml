@@ -21,7 +21,7 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v4
         with:
-          context: ./server
+          context: .
           push: true
           tags: |
             ${{ secrets.ACR_REGISTRY }}/moxinzhe-dev/gva-server:latest
