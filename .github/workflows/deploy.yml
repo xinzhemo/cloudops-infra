@@ -25,4 +25,4 @@ jobs:
           push: true
           tags: |
             ${{ secrets.ACR_REGISTRY }}/moxinzhe-dev/gva-server:latest
-            ${{ secrets.ACR_REGISTRY }}/moxinzhe-dev/gva-server:\${{ github.sha }}
+            ${{ secrets.ACR_REGISTRY }}/moxinzhe-dev/gva-server:${{ github.sha }}
