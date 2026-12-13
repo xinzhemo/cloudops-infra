@@ -9,7 +9,7 @@
 * **巡检层**：自研 [PodGuard](https://github.com/xinzhemo/PodGuard) 工具作为 CronJob 运行，补齐监控盲区。
 ## 效果验证
 ### 1. CI/CD 自动化流水线验证
-代码 Push 触发全链路自动化（拉取代码 -> 登录 ACR -> 多阶段构建 -> 推送镜像），耗时仅 36 秒。
+代码 Push 触发全链路自动化（拉取代码 -> 登录 ACR -> 多阶段构建 -> 推送镜像）
 ![GitHub Actions 流水线成功截图](docs/action-success.png)
 ### 2. 阿里云 ACR 镜像仓库
 流水线成功将镜像推入阿里云 ACR，并通过多阶段构建有效减小了最终运行镜像的体积。
